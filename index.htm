@@ -8,11 +8,17 @@
 
   <!-- OPEN GRAPH / WHATSAPP PREVIEW -->
   <meta property="og:title" content="Wedding Invitation">
-  <meta property="og:description" content="Kami mengundang Anda untuk hadir di hari spesial kami">
-  <meta property="og:image" content="https://sample-5.netlify.app/preview.jpg">
-  <meta property="og:url" content="https://sample-5.netlify.app">
+
+  <meta property="og:description" content="Rafael & Eugina">
+
+  <meta property="og:image" content="https://rafael-eugina.vercel.app/preview.jpg">
+
+  <meta property="og:url" content="https://rafael-eugina.vercel.app">
+
   <meta property="og:type" content="website">
+
   <meta property="og:image:width" content="1080">
+
   <meta property="og:image:height" content="1080">
 
   <!-- TWITTER / SOCIAL -->
@@ -38,7 +44,6 @@
       height:100vh;
       overflow:hidden;
       background:#a8a39d;
-      cursor:pointer;
     }
 
     .cover{
@@ -46,6 +51,7 @@
       height:100vh;
       position:relative;
 
+      /* GANTI background.jpg dengan foto kamu */
       background:
         url('background.jpg')
         center center/cover no-repeat;
@@ -74,6 +80,7 @@
       text-align:center;
       color:#000;
 
+      /* POSISI KONTEN */
       transform:translateY(220px);
     }
 
@@ -93,7 +100,7 @@
       font-weight:600;
       line-height:1.3;
 
-      margin-bottom:18px;
+      margin-bottom:30px;
 
       opacity:0;
       transform:translateY(20px);
@@ -101,15 +108,36 @@
       animation-delay:0.6s;
     }
 
-    .tap-text{
-      font-size:13px;
-      letter-spacing:1px;
-      opacity:0.8;
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+
+      width:100%;
+      height:58px;
+
+      background:#3a3a3a;
+      color:#fff;
+
+      border-radius:999px;
+
+      text-decoration:none;
+      font-size:20px;
+      font-weight:600;
+
+      transition:.3s;
+
+      box-shadow:
+        0 10px 30px rgba(0,0,0,0.12);
 
       opacity:0;
       transform:translateY(20px);
       animation:fadeUp 1s ease forwards;
       animation-delay:1s;
+    }
+
+    .btn:hover{
+      transform:scale(1.02);
     }
 
     /* ANIMASI */
@@ -127,20 +155,6 @@
 
     }
 
-    /* efek saat membuka */
-    .fade-out{
-      animation:fadeOut .6s ease forwards;
-    }
-
-    @keyframes fadeOut{
-      from{
-        opacity:1;
-      }
-      to{
-        opacity:0;
-      }
-    }
-
     /* MOBILE */
     @media(max-width:480px){
 
@@ -152,8 +166,9 @@
         font-size:32px;
       }
 
-      .tap-text{
-        font-size:12px;
+      .btn{
+        height:54px;
+        font-size:18px;
       }
 
     }
@@ -163,7 +178,7 @@
 
 <body>
 
-  <section class="cover" id="cover">
+  <section class="cover">
 
     <div class="overlay"></div>
 
@@ -176,7 +191,11 @@
       <div class="guest-name" id="guestName">
         Nama Tamu
       </div>
-      
+
+      <a href="#" class="btn" id="openBtn">
+        Buka Undangan
+      </a>
+
     </div>
 
   </section>
@@ -184,50 +203,34 @@
   <script>
 
     // AMBIL NAMA TAMU DARI URL
+    // contoh:
+    // ?to=Rina%20dan%20Keluarga
+
     const params = new URLSearchParams(window.location.search);
+
     const guest = params.get("to");
 
-    if (guest) {
+    if(guest){
+
       document.getElementById("guestName").innerText =
         decodeURIComponent(guest);
+
     }
 
-    // LINK UNDANGAN CANVA
+    // LINK UNDANGAN
     const invitationLink =
       "https://wedding-ckcreative.my.canva.site/sample-5";
 
-    let isOpening = false;
+    // TOMBOL BUKA UNDANGAN
+    document
+      .getElementById("openBtn")
+      .addEventListener("click", function(e){
 
-    function openInvitation() {
+        e.preventDefault();
 
-      if (isOpening) return;
-      isOpening = true;
+        window.location.href = invitationLink;
 
-      document.body.classList.add("fade-out");
-
-      setTimeout(() => {
-
-        if (guest) {
-          window.location.href =
-            invitationLink +
-            "?to=" +
-            encodeURIComponent(guest);
-        } else {
-          window.location.href =
-            invitationLink;
-        }
-
-      }, 600);
-
-    }
-
-    // Klik desktop
-    document.addEventListener("click", openInvitation);
-
-    // Tap mobile
-    document.addEventListener("touchstart", openInvitation, {
-      passive: true
-    });
+      });
 
   </script>
 
